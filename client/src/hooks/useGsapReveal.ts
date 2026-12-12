@@ -1,16 +1,21 @@
 import { useEffect, useRef } from "react";
+import { motionAllowed } from "@/lib/scroll";
 
 export function useGsapReveal<T extends HTMLElement>(options?: { delay?: number; y?: number }) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
+    if (!motionAllowed()) return;
+
     const el = ref.current;
     if (!el) return;
 
+    let cancelled = false;
     let ctx: gsap.Context | undefined;
 
-    import("gsap").then(({ default: gsap }) => {
-      import("gsap/ScrollTrigger").then(({ default: ScrollTrigger }) => {
+    void import("gsap").then(({ default: gsap }) => {
+      void import("gsap/ScrollTrigger").then(({ default: ScrollTrigger }) => {
+        if (cancelled) return;
         gsap.registerPlugin(ScrollTrigger);
         ctx = gsap.context(() => {
           gsap.from(el, {
@@ -29,8 +34,11 @@ export function useGsapReveal<T extends HTMLElement>(options?: { delay?: number;
       });
     });
 
-    return () => ctx?.revert();
-  }, []);
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
+  }, [options?.delay, options?.y]);
 
   return ref;
 }

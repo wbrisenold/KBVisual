@@ -15,25 +15,46 @@ const Footer = () => {
           <div>
             <div className="text-sm font-semibold uppercase text-stone-950">KB Visualz</div>
             <p className="mt-3 text-sm leading-relaxed text-stone-600 max-w-xs">
-              Orlando and Central Florida portrait photography — graduation, branding, family, and creative sessions.
+              Portrait photography in Orlando and Central Florida. Graduation, prom, family,
+              branding and studio sessions.
             </p>
           </div>
           <div>
             <div className="text-xs font-semibold uppercase text-stone-600 mb-4">Navigate</div>
-            <div className="space-y-3">
+            <ul className="space-y-1">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <div className="text-sm text-stone-600 hover:text-stone-950 transition-colors cursor-pointer">
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="flex min-h-10 w-fit items-center pr-3 text-sm text-stone-600 transition-colors hover:text-stone-950"
+                  >
                     {link.name}
-                  </div>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
           <div>
             <div className="text-xs font-semibold uppercase text-stone-600 mb-4">Contact</div>
             <p className="text-sm text-stone-600">Orlando, FL</p>
-            <p className="mt-2 text-sm text-stone-600">Inquire via the contact form or reach out through the website.</p>
+            <p className="mt-3 text-sm text-stone-600">
+              <a
+                href="mailto:wilkensbrisenold@gmail.com"
+                className="border-b border-stone-300 pb-0.5 hover:border-stone-950 hover:text-stone-950"
+              >
+                wilkensbrisenold@gmail.com
+              </a>
+            </p>
+            <p className="mt-3 text-sm text-stone-600">
+              <a
+                href="https://www.instagram.com/kbvisualz_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-stone-300 pb-0.5 hover:border-stone-950 hover:text-stone-950"
+              >
+                Instagram @kbvisualz_
+              </a>
+            </p>
           </div>
         </div>
         <div className="mt-12 border-t border-stone-200 pt-8 text-center text-xs text-stone-600">

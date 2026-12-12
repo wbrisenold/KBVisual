@@ -1,5 +1,7 @@
 import { useEffect, lazy, Suspense } from "react";
+import { goToTop, startSmoothScroll, stopSmoothScroll } from "@/lib/scroll";
 import { Router as WouterRouter, Switch, Route, useLocation } from "wouter";
+import { MotionConfig } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -43,7 +45,7 @@ function SiteRoutes() {
       return;
     }
 
-    window.scrollTo(0, 0);
+    goToTop();
   }, [location]);
 
   useEffect(() => {
@@ -122,9 +124,6 @@ function SiteRoutes() {
 
   return (
     <div className="min-h-screen">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-stone-950 focus:shadow-lg focus:outline-none">
-        Skip to main content
-      </a>
       <Navigation />
       <main id="main-content">
       <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center"><div className="h-1 w-24 animate-pulse rounded-full bg-yellow-700/40" /></div>}>
@@ -144,43 +143,13 @@ function SiteRoutes() {
 
 function App() {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
-    let rafId = 0;
-    let mounted = true;
-
-    const raf = (time: number) => {
-      lenis?.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-
-    void import("lenis").then(({ default: Lenis }) => {
-      if (!mounted) {
-        return;
-      }
-
-      lenis = new Lenis({
-        lerp: 0.08,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.05
-      });
-      rafId = requestAnimationFrame(raf);
-    });
-
-    return () => {
-      mounted = false;
-      cancelAnimationFrame(rafId);
-      lenis?.destroy();
-    };
+    void startSmoothScroll();
+    return () => stopSmoothScroll();
   }, []);
 
   return (
     <HelmetProvider>
+      <MotionConfig reducedMotion="user">
       <TooltipProvider>
         <Toaster />
         <CursorFollower />
@@ -190,6 +159,7 @@ function App() {
           </ErrorBoundary>
         </WouterRouter>
       </TooltipProvider>
+      </MotionConfig>
     </HelmetProvider>
   );
 }

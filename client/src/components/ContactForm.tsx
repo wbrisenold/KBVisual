@@ -37,10 +37,10 @@ const ContactForm = () => {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-5 py-16 text-center">
-        <CheckCircle className="h-12 w-12 text-yellow-700" />
+      <div role="status" className="flex flex-col items-center gap-5 py-16 text-center">
+        <CheckCircle className="h-12 w-12 text-yellow-700" aria-hidden="true" />
         <p className="max-w-sm text-lg leading-relaxed text-white">
-          Thanks — I'll review your message and reach out within 1–2 business days.
+          Thanks. I will read your note and reply within one to two business days.
         </p>
       </div>
     );
@@ -52,6 +52,7 @@ const ContactForm = () => {
 
       <div className="space-y-6">
         <div>
+          <label htmlFor="cf-name" className="sr-only">Your name</label>
           <input
             id="cf-name"
             name="name"
@@ -62,6 +63,7 @@ const ContactForm = () => {
           />
         </div>
         <div>
+          <label htmlFor="cf-email" className="sr-only">Email</label>
           <input
             id="cf-email"
             name="email"
@@ -72,6 +74,7 @@ const ContactForm = () => {
           />
         </div>
         <div>
+          <label htmlFor="cf-phone" className="sr-only">Phone (optional)</label>
           <input
             id="cf-phone"
             name="phone"
@@ -81,6 +84,9 @@ const ContactForm = () => {
           />
         </div>
         <div>
+          <label htmlFor="cf-message" className="sr-only">
+            Session details
+          </label>
           <textarea
             id="cf-message"
             name="message"
@@ -92,9 +98,9 @@ const ContactForm = () => {
         </div>
       </div>
 
-      {status === "error" && (
-        <p className="text-sm text-red-400">{errorMsg}</p>
-      )}
+      <p role="alert" aria-live="assertive" className="text-sm text-red-400">
+        {status === "error" ? errorMsg : ""}
+      </p>
 
       <div className="flex items-center justify-between border-t border-white/10 pt-6">
         <p className="text-xs text-stone-400 leading-relaxed max-w-xs">
@@ -106,7 +112,7 @@ const ContactForm = () => {
           className="inline-flex items-center gap-2 border-b border-white/30 pb-0.5 text-sm font-semibold text-white transition-all hover:border-yellow-700 focus-visible:border-yellow-700 focus-visible:outline-none disabled:opacity-50"
         >
           {status === "sending" ? "Sending..." : "Send"}
-          {status !== "sending" && <ArrowRight className="h-4 w-4" />}
+          {status !== "sending" && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
     </form>

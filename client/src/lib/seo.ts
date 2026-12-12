@@ -9,7 +9,6 @@ export function getBusinessSchema(): Thing {
     "@type": "LocalBusiness",
     "@id": BUSINESS_ID,
     name: "KB Visualz",
-    alternateName: "Ken Brisenold Photography",
     description:
       "Orlando portrait photography for graduation, prom, family, branding, fashion, studio, couples, engagement, and creative sessions.",
     url: SITE_URL,
@@ -38,9 +37,11 @@ export function getBusinessSchema(): Thing {
       { "@type": "City", name: "Altamonte Springs" },
     ],
     hasMap: "https://maps.app.goo.gl/BEkRxpxfFDjurBfG7",
-    priceRange: "$250-$400+",
+    priceRange: "$250-$400",
     paymentAccepted: "Cash, credit card, bank transfer",
-    openingHours: "Mo-Su 09:00-20:00",
+    currenciesAccepted: "USD",
+    knowsLanguage: "en-US",
+    slogan: "Orlando portrait photographer",
     sameAs: ["https://www.instagram.com/kbvisualz_/"],
     knowsAbout: [
       "Portrait photography",
@@ -115,50 +116,3 @@ export function getWebPageSchema(
   };
 }
 
-export function getOfferCatalogSchema(offers: Thing[]): Thing {
-  return {
-    "@type": "OfferCatalog",
-    "@id": `${SITE_URL}/pricing/#portrait-packages`,
-    name: "KB Visualz Orlando Portrait Photography Packages",
-    url: `${SITE_URL}/pricing/`,
-    itemListElement: offers.map((offer, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: offer,
-    })),
-  };
-}
-
-export function getCollectionPageSchema(
-  canonicalUrl: string,
-  title: string,
-  description: string,
-  images: { name: string; caption: string }[]
-): Thing {
-  return {
-    "@type": "CollectionPage",
-    "@id": `${canonicalUrl}#portfolio`,
-    name: title,
-    url: canonicalUrl,
-    description,
-    about: { "@id": BUSINESS_ID },
-    hasPart: images.map((img) => ({
-      "@type": "ImageObject",
-      name: img.name,
-      caption: img.caption,
-    })),
-    inLanguage: "en-US",
-  };
-}
-
-export function getPersonSchema(): Thing {
-  return {
-    "@type": "Person",
-    "@id": `${SITE_URL}/about/#ken-brisenold`,
-    name: "Ken Brisenold",
-    jobTitle: "Orlando Portrait Photographer",
-    worksFor: { "@id": BUSINESS_ID },
-    url: `${SITE_URL}/about/`,
-    description: "Military veteran and UCF graduate creating portrait photography in Orlando and Central Florida.",
-  };
-}

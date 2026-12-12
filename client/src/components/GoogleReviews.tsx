@@ -14,7 +14,7 @@ const GoogleReviews = () => {
           className="flex flex-col gap-8 border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md md:flex-row md:items-center md:justify-between md:p-8"
         >
           <div className="max-w-3xl">
-            <div className="editorial-caption text-yellow-700 mb-4">
+            <div className="editorial-caption mb-4 !text-[hsl(var(--color-gold-light))]">
               CLIENT TRUST
             </div>
             <h2 className="editorial-title mb-4 text-3xl text-white md:text-4xl">

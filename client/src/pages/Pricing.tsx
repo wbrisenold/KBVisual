@@ -4,6 +4,9 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import FAQ from "@/components/FAQ";
 import GoogleReviews from "@/components/GoogleReviews";
 import { PEERSPACE_STUDIO_URL } from "@/lib/booking";
+import { motionAllowed } from "@/lib/scroll";
+import { withFaqSchema } from "@/lib/faq";
+import { SITE_URL } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import pricingPortrait from "@assets/kbvisualz-current/kbv-15.jpg";
 import type { PortraitPackage, BookingStep, PolicyItem } from "@/types";
@@ -14,7 +17,7 @@ const portraitPackages: PortraitPackage[] = [
     title: "The Signature Session",
     price: "$250",
     duration: "1 hour",
-    summary: "A focused session for one location, one clear idea, and a polished set of portraits.",
+    summary: "One hour, one location, one idea. Good for graduation portraits, headshots or a single look.",
     deliverables: [
       "15 fully edited portraits",
       "One outdoor location",
@@ -33,7 +36,7 @@ const portraitPackages: PortraitPackage[] = [
     title: "The Legacy Session",
     price: "$400",
     duration: "2 hours",
-    summary: "For more time, outfit changes, and a wider gallery without rushing.",
+    summary: "Two hours, a change of clothes and room to try more ideas. Good for families, couples or a bigger set.",
     deliverables: [
       "30 fully edited portraits",
       "More time for outfit changes",
@@ -62,18 +65,18 @@ const sessionTypes: string[] = [
 const reservationSteps: BookingStep[] = [
   {
     number: "01",
-    title: "Choose a starting package",
-    description: "Pick the session that best matches your time, variety, and setting. Your choice can be refined after you reach out."
+    title: "Pick a starting point",
+    description: "Choose the session that fits your time and budget. You can change it after we talk. Nothing is fixed yet."
   },
   {
     number: "02",
-    title: "Request availability",
-    description: "Share your preferred date, portrait type, and whether you are considering an outdoor location or studio."
+    title: "Tell me your date",
+    description: "Send the day you have in mind and whether you would rather be outdoors or in a studio. I will tell you what is open."
   },
   {
     number: "03",
-    title: "Review and reserve",
-    description: "You receive availability, the full invoice schedule, and planning details. A 25% retainer reserves your confirmed date."
+    title: "Reserve when you are ready",
+    description: "If the date works, a 25% retainer holds it. You get the invoice, the timeline and the planning notes before you pay anything."
   }
 ];
 
@@ -86,7 +89,7 @@ const policyItems: PolicyItem[] = [
   { title: "Image Use", description: "Delivered portraits are yours to use personally. KB Visualz may use selected images for portfolio and promotional work unless we agree otherwise in writing." },
   { title: "Photography Only", description: "Photo and video are booked separately. Video coverage should be handled by a dedicated videographer." },
   { title: "Arrival", description: "Showing up on time protects the light, studio booking, and creative pace." },
-  { title: "Visual Direction", description: "Before you book, familiarize yourself with my portrait style, direction, and editing. Reserve a session only if the work feels aligned with your vision and you believe I am the right photographer to achieve it." }
+  { title: "Visual Direction", description: "Look through the portfolio first. The style you see is the style you get. If it is not what you want, tell me. I will point you to a photographer who shoots that way, and I will not take it badly." }
 ];
 
 const Pricing = () => {
@@ -98,6 +101,7 @@ const Pricing = () => {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const parallax = motionAllowed() ? { y: bgY, scale: bgScale } : undefined;
 
   return (
     <>
@@ -107,15 +111,15 @@ const Pricing = () => {
           <span className="ml-2 text-lg font-semibold text-stone-950">{portraitPackages[activePackage].price}</span>
           <span className="ml-1 text-xs text-stone-600">{portraitPackages[activePackage].duration}</span>
         </div>
-      <a href="/#contact" className="site-button site-button--dark text-xs py-2 px-4">Inquire</a>
+      <a href="/#contact" className="site-button site-button--dark text-xs py-2 px-4">Ask about a date</a>
     </div>
     <div className="min-h-screen page-content pb-20 md:pb-0">
       <SEOHead
-        title="KB Visualz — Session Pricing"
-        description="KB Visualz portrait photography pricing in Orlando, FL. Signature and Legacy sessions include edited photos, planning, posing direction, and optional studio booking."
-        keywords="Orlando portrait photography pricing, Orlando photographer prices, portrait session pricing Orlando, graduation photos Orlando pricing, branding portraits Orlando pricing"
+        title="Orlando Portrait Photography Prices | KB Visualz"
+        description="Orlando portrait photography pricing: Signature is one hour with 15 edited portraits for $250. Legacy is two hours with 30 edited portraits for $400."
+        keywords="orlando photographer prices, Orlando portrait photography pricing, portrait session pricing Orlando, graduation photos Orlando pricing, branding portraits Orlando pricing"
         canonicalPath="/pricing/"
-        structuredData={{
+        structuredData={withFaqSchema([{
           "@type": "OfferCatalog",
           "@id": "https://kb-visualz.com/pricing/#portrait-packages",
           "name": "KB Visualz Orlando Portrait Photography Packages",
@@ -132,16 +136,18 @@ const Pricing = () => {
               "serviceType": "Portrait photography"
             }
           }))
-        }}
+        }], "pricing", `${SITE_URL}/pricing/`)}
       />
 
       {/* HERO — Magazine cover scene */}
       <section ref={heroRef} className="relative flex min-h-screen items-end overflow-hidden bg-stone-950 pt-36 pb-16 md:pb-24">
         <motion.img
-          style={{ y: bgY, scale: bgScale }}
+          style={parallax}
           src={pricingPortrait.src}
+          srcSet={pricingPortrait.srcset}
+          sizes="100vw"
           alt="Outdoor editorial portrait by KB Visualz"
-          className="absolute inset-0 h-[120%] w-full object-cover will-change-transform"
+          className="absolute left-0 top-[-20%] h-[120%] w-full object-cover will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"></div>
@@ -156,7 +162,7 @@ const Pricing = () => {
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="editorial-caption !text-yellow-700"
+              className="editorial-caption !text-[hsl(var(--color-gold-light))]"
             >
               Sessions
             </motion.span>
@@ -174,7 +180,7 @@ const Pricing = () => {
               transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 max-w-xl text-base leading-relaxed !text-white/80 md:text-lg"
             >
-              Time, image count, setting, and price — everything is listed so you can decide what fits.
+              Time, image count, setting and price are all listed, so you can decide what fits before you write to me.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -259,7 +265,7 @@ const Pricing = () => {
                   <div className="flex flex-col gap-6 p-7 md:p-8">
                     <span className="editorial-caption text-yellow-700">{String(index + 1).padStart(2, "0")} / {service.category}</span>
 
-                    <h3 className={`editorial-title text-3xl leading-tight md:text-4xl ${isFeatured ? "text-stone-950" : "text-stone-950"}`}>
+                    <h3 className="editorial-title text-3xl leading-tight text-stone-950 md:text-4xl">
                       {service.title}
                     </h3>
 
@@ -311,16 +317,17 @@ const Pricing = () => {
             className="col-span-12 md:col-span-10 md:col-start-2"
           >
             <div className="border-l-4 border-yellow-700 pl-6 md:pl-8">
-              <div className="editorial-caption mb-3 text-yellow-700">Studio Sessions</div>
+              <div className="editorial-caption mb-3 !text-yellow-800">Studio Sessions</div>
               <h3 className="editorial-title text-2xl leading-tight text-stone-900 md:text-3xl">Add a studio for controlled light and backdrop options.</h3>
               <p className="mt-3 text-sm leading-relaxed text-stone-600 md:text-base">
-                Choose Signature or Legacy first, then add a studio rental that matches your aesthetic. Studio reservation is handled separately.
+                Choose Signature or Legacy first, then add a studio rental that suits the look you
+                want. The studio is booked separately.
               </p>
               <a
                 href={PEERSPACE_STUDIO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-yellow-700 hover:text-yellow-800"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-yellow-800 hover:text-yellow-900"
               >
                 Browse Orlando studio rentals
                 <ExternalLink className="h-4 w-4" />
@@ -371,7 +378,7 @@ const Pricing = () => {
               viewport={{ once: true }}
               className="mt-8"
             >
-              <a href="/#contact" className="site-button site-button--dark">Inquire</a>
+              <a href="/#contact" className="site-button site-button--dark">Ask about a date</a>
             </motion.div>
           </div>
         </div>
@@ -389,9 +396,9 @@ const Pricing = () => {
             viewport={{ once: true }}
             className="col-span-12 lg:col-span-4"
           >
-            <div className="editorial-caption mb-4 text-yellow-700">Details</div>
+            <div className="editorial-caption mb-4 !text-[hsl(var(--color-gold-light))]">Details</div>
             <h2 className="editorial-title text-4xl text-white md:text-5xl">What to know before your session.</h2>
-            <p className="mt-6 leading-relaxed text-stone-600">
+            <p className="mt-6 leading-relaxed text-stone-300">
               Before we shoot, you will know how payment, delivery, revisions, rescheduling, and image use work.
             </p>
           </motion.div>
@@ -406,7 +413,7 @@ const Pricing = () => {
                 viewport={{ once: true }}
               >
                 <h3 className="mb-1.5 text-sm font-semibold text-white">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-stone-600">{item.description}</p>
+                <p className="text-sm leading-relaxed text-stone-300">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -423,8 +430,8 @@ const Pricing = () => {
             viewport={{ once: true }}
             className="col-span-12"
           >
-            <div className="editorial-caption mb-4 text-yellow-700">Save this</div>
-            <h2 className="editorial-title text-4xl text-stone-950 md:text-5xl">KB Visualz — Quick Guide</h2>
+            <div className="editorial-caption mb-4 !text-yellow-800">Save this</div>
+            <h2 className="editorial-title text-4xl text-stone-950 md:text-5xl">KB Visualz quick guide</h2>
             <p className="mt-3 text-sm text-stone-600">Screenshot this for a handy reference.</p>
           </motion.div>
 

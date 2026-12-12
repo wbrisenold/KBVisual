@@ -14,11 +14,11 @@ interface SEOHeadProps {
   structuredData?: Thing | Thing[];
 }
 
-const DEFAULT_TITLE = "Orlando Portrait Photographer | KB Visualz";
+const DEFAULT_TITLE = "Orlando Photographer | KB Visualz Portrait Photography";
 const DEFAULT_DESCRIPTION =
-  "KB Visualz is an Orlando portrait photographer serving Central Florida with graduation, prom, family, branding, fashion, studio, and creative portrait sessions.";
+  "Orlando photographer Ken Brisenold photographs graduation, prom, family, branding and studio portraits across Central Florida. See the work and book a session.";
 const DEFAULT_KEYWORDS =
-  "Orlando portrait photographer, portrait photography Orlando FL, Central Florida photographer, graduation portraits Orlando, prom portraits Orlando, family portraits Orlando, branding portraits Orlando, studio portraits Orlando, Ken Brisenold, KB Visualz";
+  "orlando photographer, Orlando portrait photographer, portrait photography Orlando FL, Central Florida photographer, graduation portraits Orlando, prom portraits Orlando, family portraits Orlando, branding portraits Orlando, studio portraits Orlando, Ken Brisenold, KB Visualz";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 const DEFAULT_IMAGE_ALT = "Portrait photography by KB Visualz in Orlando, Florida";
 
@@ -54,7 +54,6 @@ const SEOHead = ({
       <meta name="keywords" content={keywords} />
       <meta name="author" content="Ken Brisenold" />
       <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="geo.region" content="US-FL" />
       <meta name="geo.placename" content="Orlando" />
       <meta name="theme-color" content="#a16207" />

@@ -8,9 +8,9 @@ const About = () => {
   return (
     <div className="min-h-screen page-content bg-white">
       <SEOHead
-        title="KB Visualz — About Ken Brisenold"
-        description="Ken Brisenold is the photographer behind KB Visualz. Military veteran and UCF graduate creating portrait photography in Orlando and Central Florida."
-        keywords="Ken Brisenold, KB Visualz, Orlando portrait photographer, Central Florida photographer, UCF photographer, Florida portrait photography"
+        title="Ken Brisenold, Orlando Portrait Photographer"
+        description="Meet Ken Brisenold, the Orlando photographer behind KB Visualz. A military veteran and UCF graduate photographing portraits in Central Florida since 2018."
+        keywords="Ken Brisenold, orlando photographer, KB Visualz, Orlando portrait photographer, Central Florida photographer, UCF photographer, Florida portrait photography"
         canonicalPath="/about/"
         structuredData={{
           "@type": "Person",
@@ -36,7 +36,7 @@ const About = () => {
             <div className="editorial-caption editorial-caption--on-light mb-5">About KB Visualz</div>
             <h1 className="editorial-headline text-6xl leading-none text-stone-950 md:text-8xl lg:text-9xl">Ken Brisenold</h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-stone-700 md:text-lg">
-              I'm the photographer behind KB Visualz. I create Orlando and Central Florida portraits that feel directed, relaxed, and true to the person in front of the camera.
+              I'm Ken, the photographer behind KB Visualz. I photograph portraits in Orlando and around Central Florida. My job is to direct the session and keep it calm, so the pictures still look like the person in them.
             </p>
             <a href="#approach" className="lookbook-next mt-10 w-full max-w-sm text-stone-950">
               <span>
@@ -53,7 +53,13 @@ const About = () => {
             className="col-span-12 mt-8 md:col-span-5 md:col-start-8 md:mt-0"
           >
             <figure className="border border-stone-950/12 bg-stone-200 p-3">
-              <img src={photographerPortrait.src} alt="Ken Brisenold, photographer behind KB Visualz" className="aspect-[4/5] w-full object-cover object-top" />
+              <img
+                src={photographerPortrait.src}
+                srcSet={photographerPortrait.srcset}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                alt="Ken Brisenold, photographer behind KB Visualz"
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
               <figcaption className="mt-4 grid grid-cols-[auto_1fr] items-center gap-4 text-xs uppercase text-stone-800">
                 <span>Artist Profile</span>
                 <span className="h-px bg-stone-950/20"></span>
@@ -69,11 +75,13 @@ const About = () => {
       <section id="approach" className="relative scroll-mt-20 overflow-hidden bg-neutral-950 py-28 text-white md:py-36">
         <img
           src={studioPortrait.src}
+          srcSet={studioPortrait.srcset}
+          sizes="100vw"
           alt="Studio portrait by KB Visualz"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-black/62"></div>
+        <div className="absolute inset-0 bg-black/[0.62]"></div>
         <div className="editorial-grid relative">
           <motion.div
             initial={{ opacity: 0, y: 34 }}
@@ -87,7 +95,7 @@ const About = () => {
               Direction that still leaves room for you.
             </h2>
             <p className="mx-auto max-w-3xl text-center text-base leading-relaxed text-white/90 md:text-lg">
-              Born in Haiti and raised in Florida, I am a military veteran and UCF graduate who found photography in 2018. KB Visualz grew from that first pull toward portraits that feel intentional, calm, and alive.
+              Born in Haiti, raised in Florida. I served in the military, studied at UCF, and bought my first real camera in 2018. Portraits are the part I kept coming back to.
             </p>
             <div className="mx-auto mt-8 max-w-2xl border-y border-white/20 py-6 text-center text-sm uppercase tracking-wide text-white/60">
               <span className="mx-4">Planning</span>
@@ -95,21 +103,21 @@ const About = () => {
               <span className="mx-4">Polished Edits</span>
             </div>
             <p className="mx-auto mt-8 max-w-3xl text-center text-base leading-relaxed text-white/80 md:text-lg">
-              I guide your posture, hands, movement, and expression while leaving room for you to feel natural. The goal is simple: make space for real expression, then finish the image with care.
+              In a session I tell you where to stand, where to look, and what to do with your hands. That takes the thinking away from you. I leave room for the in-between moments, then finish each image with care.
             </p>
             <div className="mx-auto mt-12 max-w-2xl border-t border-white/20 pt-12">
               <div className="editorial-title text-center text-3xl italic leading-tight text-white/90 md:text-5xl">
                 "Photography gave me a way to hold onto the moments people usually feel before they can explain them."
               </div>
               <p className="mx-auto mt-8 max-w-3xl text-center text-base leading-relaxed text-white/80 md:text-lg">
-                The memento mori philosophy reminds me that time is limited and every season is worth remembering. My work is about preserving honest expression, personal milestones, and the details that make a portrait feel true.
+                People say memento mori like it is a heavy phrase. For me it is simpler than that. The season you are in now will not come back, and a photograph is how you keep a piece of it.
               </p>
             </div>
             <div className="mt-12 text-center">
               <a href="/#contact" className="lookbook-next inline-flex max-w-sm text-white/90">
                 <span>
-                  <span className="lookbook-next__meta">Ready to make your portrait</span>
-                  Request a Session
+                  <span className="lookbook-next__meta">No pressure, just a date</span>
+                  Ask about a date
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -122,8 +130,8 @@ const About = () => {
       <section className="bg-stone-100 py-16 text-center">
         <div className="editorial-grid">
           <div className="col-span-12">
-            <p className="text-sm text-stone-600">If this resonates, reach out — we can shape the session around how you want to be seen.</p>
-            <a href="/#contact" className="site-button site-button--dark mt-6 inline-flex">Get in Touch</a>
+            <p className="text-sm text-stone-600">If this sounds like the session you want, send me a note. We can work out the rest together.</p>
+            <a href="/#contact" className="site-button site-button--dark mt-6 inline-flex">Send a note</a>
           </div>
         </div>
       </section>

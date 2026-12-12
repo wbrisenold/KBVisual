@@ -10,25 +10,25 @@ const robotsFile = join(distDir, "robots.txt");
 
 const routeMeta = {
   portfolio: {
-    title: "Orlando Portrait Photography Portfolio | KB Visualz",
+    title: "Orlando Portrait Portfolio | KB Visualz",
     description:
-      "View KB Visualz portrait photography in Orlando and Central Florida, including studio, family, creative, engagement, couples, and editorial portrait work.",
+      "Portrait portfolio from Orlando photographer KB Visualz: studio, couples, family and creative portraits photographed across Central Florida.",
     keywords:
       "Orlando portrait portfolio, portrait photography portfolio Orlando, Central Florida portraits, studio portraits Orlando, family portraits Orlando, engagement portraits Orlando",
     url: "https://kb-visualz.com/portfolio/"
   },
   about: {
-    title: "About Ken Brisenold, Orlando Portrait Photographer | KB Visualz",
+    title: "Ken Brisenold, Orlando Portrait Photographer | KB Visualz",
     description:
-      "Meet Ken Brisenold of KB Visualz, an Orlando portrait photographer creating polished graduation, family, branding, fashion, and creative portraits across Central Florida.",
+      "Meet Ken Brisenold, the Orlando photographer behind KB Visualz. A military veteran and UCF graduate photographing portraits in Central Florida since 2018.",
     keywords:
       "Ken Brisenold, KB Visualz, Orlando portrait photographer, Central Florida photographer, UCF photographer, Florida portrait photography",
     url: "https://kb-visualz.com/about/"
   },
   pricing: {
-    title: "Orlando Portrait Photography Pricing | KB Visualz",
+    title: "Orlando Portrait Photography Prices | KB Visualz",
     description:
-      "Review KB Visualz portrait photography pricing in Orlando, FL. Signature and Legacy sessions include edited photos, planning, posing direction, and optional studio booking guidance.",
+      "Orlando portrait photography pricing: Signature is one hour with 15 edited portraits for $250. Legacy is two hours with 30 edited portraits for $400.",
     keywords:
       "Orlando portrait photography pricing, Orlando photographer prices, portrait session pricing Orlando, graduation photos Orlando pricing, branding portraits Orlando pricing",
     url: "https://kb-visualz.com/pricing/"
@@ -44,6 +44,42 @@ const notFoundMeta = {
   url: "https://kb-visualz.com/404.html",
   robots: "noindex, follow"
 };
+
+const summaries = {
+  home: {
+    heading: "KB Visualz — Orlando portrait photographer",
+    body: "Ken Brisenold photographs graduation, prom, family, branding, fashion, studio and creative portraits in Orlando and Central Florida.",
+    links: '<a href="/portfolio">Portfolio</a> · <a href="/pricing">Pricing</a> · <a href="/about">About</a> · <a href="/#contact">Contact</a>'
+  },
+  portfolio: {
+    heading: "Portfolio — KB Visualz",
+    body: "Studio, family, couples and creative portrait work photographed in Orlando and Central Florida.",
+    links: '<a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/about">About</a> · <a href="/#contact">Contact</a>'
+  },
+  about: {
+    heading: "About Ken Brisenold — KB Visualz",
+    body: "Ken Brisenold is a military veteran and UCF graduate who photographs portraits in Orlando and Central Florida.",
+    links: '<a href="/">Home</a> · <a href="/portfolio">Portfolio</a> · <a href="/pricing">Pricing</a> · <a href="/#contact">Contact</a>'
+  },
+  pricing: {
+    heading: "Session pricing — KB Visualz",
+    body: "Signature is a one-hour portrait session with 15 edited images. Legacy is a two-hour session with 30 edited images. Studio rental is separate.",
+    links: '<a href="/">Home</a> · <a href="/portfolio">Portfolio</a> · <a href="/about">About</a> · <a href="/#contact">Contact</a>'
+  }
+};
+
+const withSummary = (html, summary) =>
+  html.replace(
+    '<div id="root"></div>',
+    `<div id="root"></div>
+    <noscript>
+      <div style="max-width:42rem;margin:4rem auto;padding:0 1rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1c1917">
+        <h1 style="font-size:1.75rem;margin:0 0 1rem">${summary.heading}</h1>
+        <p style="margin:0 0 1rem">${summary.body}</p>
+        <p style="margin:0">${summary.links}</p>
+      </div>
+    </noscript>`
+  );
 
 const setMeta = (html, meta) =>
   html
@@ -97,8 +133,13 @@ if (existsSync(indexFile)) {
   for (const [route, meta] of Object.entries(routeMeta)) {
     const routeDir = join(distDir, route);
     mkdirSync(routeDir, { recursive: true });
-    writeFileSync(join(routeDir, "index.html"), setMeta(indexHtml, meta));
+    writeFileSync(
+      join(routeDir, "index.html"),
+      withSummary(setMeta(indexHtml, meta), summaries[route])
+    );
   }
+
+  writeFileSync(indexFile, withSummary(indexHtml, summaries.home));
 }
 
 const lastmod = new Date().toISOString();
